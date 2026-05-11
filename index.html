@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Arya Weds Ashish | The Times of Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=UnifrakturMaguntia&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#efe6d3;
+    color:#1b1b1b;
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+}
+
+/* PAPER TEXTURE */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+    radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size:4px 4px;
+    opacity:0.4;
+    pointer-events:none;
+}
+
+/* TOP STRIP */
+
+.top-strip{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:10px;
+    letter-spacing:4px;
+    font-size:11px;
+    font-family:'Poppins',sans-serif;
+    text-transform:uppercase;
+}
+
+/* NEWSPAPER */
+
+.newspaper{
+    max-width:1200px;
+    margin:auto;
+    background:#f7f1e4;
+    box-shadow:0 0 40px rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+
+.header{
+    padding:40px 20px 20px;
+    text-align:center;
+    border-bottom:5px double black;
+}
+
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    margin-bottom:20px;
+    font-family:'Poppins',sans-serif;
+}
+
+.logo{
+    font-family:'Cormorant Garamond', serif;
+    font-size:80px;
+    line-height:1;
+}
+
+.tagline{
+    font-size:15px;
+    letter-spacing:2px;
+    margin-top:10px;
+    font-style:italic;
+}
+
+/* HERO */
+
+.hero{
+    padding:40px 20px;
+    text-align:center;
+    border-bottom:2px solid black;
+}
+
+.breaking{
+    font-size:13px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    color:#7d2e2e;
+    font-family:'Poppins',sans-serif;
+}
+
+.main-title{
+    font-family:'Playfair Display', serif;
+    font-size:90px;
+    font-weight:900;
+    line-height:1;
+}
+
+.subtitle{
+    margin-top:20px;
+    font-size:30px;
+    font-style:italic;
+}
+
+.quote{
+    margin-top:30px;
+    font-size:24px;
+    max-width:900px;
+    margin-inline:auto;
+    line-height:1.5;
+}
+
+/* HERO IMAGE */
+
+.hero-image{
+    position:relative;
+}
+
+.hero-image img{
+    width:100%;
+    height:700px;
+    object-fit:cover;
+    filter:sepia(15%);
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    text-align:center;
+}
+
+.overlay h2{
+    font-size:100px;
+    font-family:'Playfair Display';
+}
+
+.overlay p{
+    font-size:28px;
+    margin-top:15px;
+}
+
+/* SECTION */
+
+.section{
+    padding:70px 50px;
+    border-bottom:2px solid black;
+}
+
+.section-title{
+    text-align:center;
+    font-size:50px;
+    margin-bottom:50px;
+    font-family:'Playfair Display';
+}
+
+/* STORY */
+
+.story-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+    margin-bottom:80px;
+}
+
+.story-grid img{
+    width:100%;
+    border:5px solid black;
+    filter:grayscale(10%) sepia(20%);
+}
+
+.story-content h3{
+    font-size:45px;
+    margin-bottom:20px;
+    font-family:'Playfair Display';
+}
+
+.story-content p{
+    font-size:28px;
+    line-height:1.8;
+}
+
+/* DIVIDER */
+
+.divider{
+    text-align:center;
+    font-size:30px;
+    margin:40px 0;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:40px;
+    flex-wrap:wrap;
+}
+
+.time-box{
+    text-align:center;
+}
+
+.time-box h3{
+    font-size:70px;
+}
+
+.time-box span{
+    font-size:20px;
+    letter-spacing:3px;
+}
+
+/* FOOTER */
+
+.footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.footer h2{
+    font-size:60px;
+    font-family:'Playfair Display';
+}
+
+.footer p{
+    margin-top:20px;
+    font-size:22px;
+    line-height:1.8;
+}
+
+/* ANIMATION */
+
+.fade{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .logo{
+        font-size:45px;
+    }
+
+    .main-title{
+        font-size:50px;
+    }
+
+    .overlay h2{
+        font-size:50px;
+    }
+
+    .overlay p{
+        font-size:20px;
+    }
+
+    .story-grid{
+        grid-template-columns:1fr;
+    }
+
+    .story-content p{
+        font-size:22px;
+    }
+
+    .section{
+        padding:50px 20px;
+    }
+
+    .section-title{
+        font-size:40px;
+    }
+
+    .donation-content h2{
+        font-size:40px;
+    }
+
+    .quote{
+        font-size:20px;
+    }
+
+}
+.donation-video-section{
+    position:relative;
+    z-index:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.bg-video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+
+.video-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:1;
+}
+
+.donation-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    color:rgb(227, 187, 8);
+    padding:40px;
+    backdrop-filter:blur(8px);
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:20px;
+    width:90%;
+    max-width:650px;
+}
+
+.donation-content h2{
+    font-size:60px;
+    font-family:'Playfair Display', serif;
+    margin-bottom:20px;
+}
+
+.donation-content p{
+    font-size:24px;
+    line-height:1.7;
+    margin-bottom:30px;
+    font-family:'Cormorant Garamond', serif;
+}
+
+.qr-image{
+    width:280px;
+    border-radius:20px;
+    border:6px solid white;
+    margin-bottom:25px;
+}
+
+.upi-text{
+    font-size:28px;
+    letter-spacing:2px;
+    margin-bottom:30px;
+    font-family:'Cinzel', serif;
+}
+
+.donate-btn{
+    display:inline-block;
+    padding:18px 45px;
+    background:#d4af37;
+    color:black;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:bold;
+    transition:0.4s;
+    border-radius:10px;
+}
+
+.donate-btn:hover{
+    transform:scale(1.08);
+    background:white;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .donation-content h2{
+        font-size:40px;
+    }
+
+    .donation-content p{
+        font-size:20px;
+    }
+
+    .qr-image{
+        width:220px;
+    }
+
+    .upi-text{
+        font-size:18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">
+    EXTRA! EXTRA! A LOVE STORY FOR THE AGES
+</div>
+
+<div class="newspaper">
+
+<!-- HEADER -->
+
+<section class="header">
+
+    <div class="header-top">
+        <span>Special Wedding Edition</span>
+        <span>Published With Love & Blessings</span>
+    </div>
+
+    <h1 class="logo">The Times of Wedding</h1>
+
+    <p class="tagline">
+        “All the News That's Fit to Celebrate”
+    </p>
+
+</section>
+
+<!-- HERO -->
+
+<section class="hero fade">
+
+    <div class="breaking">
+        Breaking News From Two Humble Hearts
+    </div>
+
+    <h1 class="main-title">
+        ARYA WEDS ASHISH
+    </h1>
+
+    <p class="subtitle">
+        From Temple Steps to Forever
+    </p>
+
+    <p class="quote">
+        “They had nothing except hope, prayers, and each other.
+        Yet somehow, that became everything.”
+    </p>
+
+</section>
+
+<!-- HERO IMAGE -->
+
+<section class="hero-image fade">
+
+    <img src="assests/wedding.jpeg">
+
+    <div class="overlay">
+        <h2>13 DECEMBER 2026</h2>
+        <p>The Headline of Forever</p>
+    </div>
+
+</section>
+
+<!-- LOVE STORY -->
+
+<section class="section">
+
+    <h2 class="section-title fade">
+        The Love Story
+    </h2>
+
+    <!-- STORY 1 -->
+
+    <div class="story-grid fade">
+
+        <img src="assests/arya.jpeg">
+
+        <div class="story-content">
+
+            <h3>Before Love</h3>
+
+            <p>
+                Arya carried silence heavier than hunger.
+                Ashish carried dreams bigger than his empty pockets.
+                Life had been cruel to them both,
+                but destiny had already written their names together.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <!-- STORY 2 -->
+
+    <div class="story-grid fade">
+
+        <div class="story-content">
+
+            <h3>The Temple</h3>
+
+            <p>
+                Among incense smoke, temple bells,
+                and crowded footsteps,
+                two lonely souls found the same prayer.
+                They did not meet through luxury.
+                They met through faith.
+            </p>
+
+        </div>
+
+        <img src="assests/temple.jpeg">
+
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <!-- STORY 3 -->
+
+    <div class="story-grid fade">
+
+        <img src="assests/ashish.jpeg">
+
+        <div class="story-content">
+
+            <h3>The Promise</h3>
+
+            <p>
+                They shared tea.
+                Then stories.
+                Then pain.
+                Then dreams.
+                And slowly,
+                love built a home inside two broken hearts.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <!-- STORY 4 -->
+
+    <div class="story-grid fade">
+
+        <div class="story-content">
+
+            <h3>Forever Begins</h3>
+
+            <p>
+                Today they stand not as beggars of life,
+                but as king and queen
+                of each other's hearts.
+                Their wedding is not a celebration of wealth —
+                it is a celebration of love that survived everything.
+            </p>
+
+        </div>
+
+        <img src="assests/wedding.jpeg">
+
+    </div>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="section fade">
+
+    <h2 class="section-title">
+        Countdown to Forever
+    </h2>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <h3 id="days">00</h3>
+            <span>DAYS</span>
+        </div>
+
+        <div class="time-box">
+            <h3 id="hours">00</h3>
+            <span>HOURS</span>
+        </div>
+
+        <div class="time-box">
+            <h3 id="minutes">00</h3>
+            <span>MINUTES</span>
+        </div>
+
+        <div class="time-box">
+            <h3 id="seconds">00</h3>
+            <span>SECONDS</span>
+        </div>
+
+    </div>
+
+</section>
+
+ <!-- ═══ DONATION VIDEO SECTION ═══ -->
+    <section class="donation-video-section">
+        <video
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="auto"
+            class="bg-video"
+            poster="assests/wedding.jpeg"
+        >
+            <source src="assests/wedding.mp4" type="video/mp4">
+            Your browser does not support HTML video. Please use a modern browser or tap the QR code to send a blessing.
+        </video>
+
+        <div class="video-overlay"></div>
+
+        <div class="donation-content">
+
+            <h2>Bless Their Forever</h2>
+
+            <p>
+                Your blessing becomes part of their new beginning,
+                their new home,
+                and their forever story.
+            </p>
+
+            <img
+                src="assests/qr.jpeg"
+                class="qr-image"
+                alt="QR code for UPI payment to Arya and Ashish wedding fund"
+                loading="lazy"
+            >
+
+            <h3
+                class="upi-text"
+                onclick="copyUPI()"
+                title="Tap to copy UPI ID"
+            >
+                surajgurung6432@oksbi
+            </h3>
+            <p class="upi-hint">TAP TO COPY UPI ID</p>
+
+            <a
+                class="donate-btn"
+                href="upi://pay?pa=surajgurung6432@oksbi&pn=AryaWedsAshish&cu=INR"
+                onclick="handleDonate(event)"
+            >
+                SEND BLESSINGS ❤
+            </a>
+
+        </div>
+
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <h2>
+        Arya ❤ Ashish
+    </h2>
+
+    <p>
+        “Love does not ask how much you own.
+        Love asks how deeply you stay.”
+    </p>
+
+    <p>
+        Thank you for being part of our story.
+    </p>
+
+</footer>
+
+</div>
+
+
+<!-- ═══ TOAST NOTIFICATION ═══ -->
+<div id="toast" style="
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1b1b1b;
+    color: #f5f0e8;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    border: 1px solid #d4af37;
+    transition: transform 0.4s ease;
+    z-index: 9999;
+    white-space: nowrap;
+    pointer-events: none;
+">UPI ID copied! 🙏</div>
+
+
+<script>
+
+/* ── COUNTDOWN ────────────────────────────*/
+const weddingDate = new Date("December 13, 2026 00:00:00").getTime();
+
+function updateCountdown() {
+    const now  = new Date().getTime();
+    const gap  = weddingDate - now;
+
+    if (gap <= 0) {
+        document.getElementById("days").innerHTML    = "00";
+        document.getElementById("hours").innerHTML   = "00";
+        document.getElementById("minutes").innerHTML = "00";
+        document.getElementById("seconds").innerHTML = "00";
+        return;
+    }
+
+    document.getElementById("days").innerHTML    = Math.floor(gap / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerHTML   = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    document.getElementById("minutes").innerHTML = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById("seconds").innerHTML = Math.floor((gap % (1000 * 60)) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ── SCROLL ANIMATION ──────────────────────*/
+const fades = document.querySelectorAll('.fade');
+
+function checkFades() {
+    fades.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) {
+            item.classList.add('show');
+        }
+    });
+}
+
+checkFades();                             // run once on load
+window.addEventListener('scroll', checkFades, { passive: true });
+
+/* ── TOAST HELPER ──────────────────────────────────────────*/
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+    setTimeout(() => {
+        toast.style.transform = 'translateX(-50%) translateY(100px)';
+    }, 3000);
+}
+/* ── UPI COPY ──────────────────*/
+function copyUPI() {
+    const upiId = 'surajgurung6432@oksbi';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upiId)
+            .then(() => showToast('UPI ID copied! 🙏 God bless you'))
+            .catch(() => showToast('Copy: ' + upiId));
+    } else {
+        showToast('UPI ID: ' + upiId);
+    }
+}
+/* ── DONATE BUTTON ──────────────────────*/
+function handleDonate(e) {
+    /* Let the upi:// link try to open on mobile */
+    setTimeout(() => {
+        /* If still on same page after 1.5s, user is likely on desktop */
+        copyUPI();
+    }, 1500);
+}
+</script>
+
+</body>
+</html>
